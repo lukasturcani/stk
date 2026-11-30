@@ -32,7 +32,7 @@ canonical_bb2 = bb2.with_canonical_atom_ordering()
                     stk.Bond(stk.Br(1), stk.C(2, 2), 1),
                     stk.Bond(stk.C(2, 2), stk.N(3, 1), 1),
                 ),
-                position_matrix=np.array([]),
+                position_matrix=np.zeros((4, 3)),
                 functional_groups=(
                     stk.Bromo(
                         bromine=stk.Br(1),
@@ -64,7 +64,7 @@ canonical_bb2 = bb2.with_canonical_atom_ordering()
                     stk.Bond(stk.O(1, 1), stk.S(3), 1),
                     stk.Bond(stk.N(2, 1), stk.S(3), 1),
                 ),
-                position_matrix=np.array([]),
+                position_matrix=np.zeros((4, 3)),
                 atom_infos=(
                     stk.AtomInfo(
                         atom=stk.C(0, 2),
