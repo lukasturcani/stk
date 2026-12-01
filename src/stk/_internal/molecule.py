@@ -121,6 +121,12 @@ class Molecule:
 
         self._atoms = tuple(atoms)
         self._bonds = tuple(bonds)
+        position_matrix = np.asarray(position_matrix, dtype=np.float64)
+        if position_matrix.shape != (len(self._atoms), 3):
+            raise ValueError(
+                f"Expected position_matrix with shape "
+                f"({len(self._atoms)}, 3), got {position_matrix.shape}."
+            )
         # Take the transpose because it will make some matrix
         # multiplications faster.
         self._position_matrix = np.array(
@@ -704,7 +710,16 @@ class Molecule:
 
         """
 
-        self._position_matrix = np.array(position_matrix.T)
+        position_matrix = np.asarray(position_matrix, dtype=np.float64)
+        if position_matrix.shape != (len(self._atoms), 3):
+            raise ValueError(
+                f"Expected position_matrix with shape "
+                f"({len(self._atoms)}, 3), got {position_matrix.shape}."
+            )
+        self._position_matrix = np.array(
+            position_matrix.T,
+            dtype=np.float64,
+        )
         return self
 
     def with_position_matrix(self, position_matrix: np.ndarray) -> typing.Self:

@@ -125,7 +125,13 @@ class BuildingBlock(Molecule):
                 position_matrix,
                 dtype=np.float64,
             )
-            conformer = rdkit.Conformer(molecule.GetNumAtoms())
+            num_atoms = molecule.GetNumAtoms()
+            if position_matrix.shape != (num_atoms, 3):
+                raise ValueError(
+                    f"Expected position_matrix with shape "
+                    f"({num_atoms}, 3), got {position_matrix.shape}."
+                )
+            conformer = rdkit.Conformer(num_atoms)
             for atom_id, position in enumerate(position_matrix):
                 conformer.SetAtomPosition(atom_id, position)
             molecule.AddConformer(conformer)
@@ -305,7 +311,13 @@ class BuildingBlock(Molecule):
                 position_matrix,
                 dtype=np.float64,
             )
-            conformer = rdkit.Conformer(rdkit_molecule.GetNumAtoms())
+            num_atoms = rdkit_molecule.GetNumAtoms()
+            if position_matrix.shape != (num_atoms, 3):
+                raise ValueError(
+                    f"Expected position_matrix with shape "
+                    f"({num_atoms}, 3), got {position_matrix.shape}."
+                )
+            conformer = rdkit.Conformer(num_atoms)
             for atom_id, position in enumerate(position_matrix):
                 conformer.SetAtomPosition(atom_id, position)
             rdkit_molecule.AddConformer(conformer)

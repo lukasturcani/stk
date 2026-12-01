@@ -9,8 +9,8 @@ from .case_data import CaseData
     scope="session",
     params=(
         lambda: CaseData(
-            molecule=stk.BuildingBlock("NCCN"),
-            path="NCCN.mae",
+            molecule=stk.BuildingBlock("NCCCN"),
+            path="NCCCN.mae",
         ),
         lambda: CaseData(
             molecule=stk.BuildingBlock("NCCN"),
